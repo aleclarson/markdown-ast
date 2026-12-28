@@ -153,8 +153,7 @@ const parse = (input, top = []) => {
           break
         }
 
-        content +=
-          '\n' + line.match(isQuote ? /^\s*>?\s*(.*)$/ : /^\s*(.*)$/)[1]
+        content += '\n' + line.replace(isQuote ? /^\s*>?\s*/ : /^\s*/, '')
       }
 
       parse(content, node.block)

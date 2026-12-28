@@ -1,5 +1,14 @@
 const md = require('..')
 
+test('handles CRLF in quote and list continuation lines', () => {
+  expect(md('> hello\r\n> world')[0].block).toEqual([
+    { type: 'text', text: 'hello\r\nworld' },
+  ])
+  expect(md('* one\r\n  two')[0].block).toEqual([
+    { type: 'text', text: 'one\r\ntwo' },
+  ])
+})
+
 test('preserves EOF newline', () => {
   expect(md('foo\n')).toMatchSnapshot()
   // List
